@@ -6,6 +6,7 @@
   --soft: #55555b;
   --rule: #dedcd5;
   --accent: #6f5200;
+  --wash: #f3ecd7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -15,6 +16,7 @@
     --soft: #a9a9af;
     --rule: #2a2a2e;
     --accent: #d9b441;
+    --wash: #211c0d;
   }
 }
 
@@ -113,7 +115,7 @@ footer {
   padding-top: 3rem;
 }
 
-.home img {
+.home .icon {
   display: block;
   width: 6rem;
   height: 6rem;
@@ -126,12 +128,87 @@ footer {
   font-size: 1.2rem;
 }
 
+/* Where to get the game: the one line a visitor must not miss. */
+.availability {
+  display: inline-block;
+  margin: 0.25rem 0 1.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--wash);
+  font-weight: 600;
+}
+
+/* Three screenshots. On a phone they sit in a row that scrolls sideways inside its own box, with the edge of
+   the next one showing, so the page itself never scrolls sideways. On a wide screen the three fit side by side. */
+.shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0.5rem;
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.9rem;
+  scroll-snap-align: start;
+}
+
+.shots:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.9rem;
+}
+
+@media (min-width: 36rem) {
+  .shots {
+    grid-auto-columns: 1fr;
+    gap: 1rem;
+    padding-bottom: 0;
+    overflow-x: visible;
+  }
+}
+
+.home li {
+  margin-bottom: 0.5rem;
+}
+
 .links {
   margin-top: 2rem;
   padding: 0;
   list-style: none;
 }
 
-.links li {
-  margin-bottom: 0.5rem;
+/* The rules as the app gives them, set apart from the page's own words. */
+#rules {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem 0.1rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--wash);
+}
+
+/* A question and its answer read as a pair: the answer sits close under its question, and a rule parts
+   each pair from the next. */
+.questions h1 {
+  margin-bottom: 1.75rem;
+}
+
+.questions h2 {
+  margin: 0 0 0.3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.15rem;
+}
+
+.questions h2 + p {
+  margin-bottom: 1.4rem;
 }
